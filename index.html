@@ -42,7 +42,7 @@
       font: 1rem/1.5 system-ui, sans-serif;
     }
     main {
-      width: min(100%, 31rem);
+      width: min(100%, 33rem);
       min-width: 0;
       overflow-wrap: anywhere;
       background: var(--card);
@@ -54,12 +54,12 @@
     .landscape {
       display: block;
       width: 100%;
-      height: clamp(8rem, 34vw, 10.5rem);
+      height: clamp(8rem, 30vw, 9rem);
       border-radius: 1.5rem 1.5rem 0 0;
     }
     button, summary { cursor: pointer; color: inherit; }
     :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    button {
+    .theme {
       position: absolute;
       top: 1rem;
       right: 1rem;
@@ -72,7 +72,7 @@
       place-items: center;
       box-shadow: 0 2px 8px #20114726;
     }
-    button:focus-visible { outline-color: white; box-shadow: 0 0 0 8px #251753; }
+    .theme:focus-visible { outline-color: white; box-shadow: 0 0 0 8px #251753; }
     button:hover, summary:hover { color: var(--accent); }
     .sun, [data-theme="dark"] .moon { display: none; }
     [data-theme="dark"] .sun { display: block; }
@@ -90,14 +90,55 @@
     }
     h1 { margin: .65rem 0 0; font-size: 2rem; letter-spacing: -.04em; line-height: 1.25; }
     p { margin: .25rem 0 0; color: var(--muted); }
-    header p { font-size: 1.075rem; }
+    .role { font-size: 1.075rem; font-weight: 600; color: var(--accent); }
+    .background {
+      margin: .75rem var(--gutter) 0;
+      font-size: .9rem;
+      text-wrap: balance;
+    }
+    .contact {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin: 0 var(--gutter) 1.25rem;
+    }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    .contact a, #copy {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: .45rem;
+      min-height: 44px;
+      padding: .5rem .85rem;
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      color: var(--ink);
+      background: var(--card);
+      font: 600 .875rem/1.4 system-ui, sans-serif;
+      text-decoration: none;
+    }
+    .contact a:hover { background: var(--chip); border-color: var(--accent); }
+    #copy { background: var(--accent); color: var(--card); border-color: transparent; }
+    #copy:hover { text-decoration: underline; }
+    #feedback {
+      text-align: center;
+      font-size: .875rem;
+      margin: 0 var(--gutter) 1rem;
+      user-select: text;
+    }
+    #feedback:empty { margin: 0; }
+    @media (max-width: 27rem) {
+      .contact a { flex: 1; }
+      #copy { width: 100%; }
+    }
     ul {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: .5rem;
       list-style: none;
-      margin: 1.5rem .5rem 2rem;
+      margin: 1.15rem .5rem;
       padding: 0;
     }
     li {
@@ -186,7 +227,7 @@
           <use href="#pine" transform="translate(487 47) scale(2.3)"/>
         </g>
       </svg>
-      <button type="button" aria-label="Dark mode" aria-pressed="false">
+      <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>
           <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
@@ -196,7 +237,11 @@
         <path d="M14 14 4 24l10 10m20-20 10 10-10 10M28 8l-8 32"/>
       </svg>
       <h1>Saif Hasan</h1>
-      <p>Software Engineer</p>
+      <p class="role">Software Engineer</p>
+      <div class="background">
+        <p>Former Software Engineer at <strong>LTIMindtree</strong></p>
+        <p>AWS Certified Solutions Architect – Associate</p>
+      </div>
     </header>
     <ul aria-label="Skills">
       <li>
@@ -219,6 +264,18 @@
         </svg>AWS
       </li>
     </ul>
+    <div class="contact">
+      <a href="https://github.com/saifhasan14">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/the-saif-hasan/">LinkedIn ↗</a>
+      <button id="copy" type="button">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <rect x="7" y="7" width="11" height="11" rx="2"/>
+          <path d="M4 13a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2"/>
+        </svg>
+        Copy email
+      </button>
+    </div>
+    <p id="feedback" role="status" aria-atomic="true"></p>
     <details>
       <summary>
         <svg class="folder" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -230,17 +287,17 @@
         </svg>
       </summary>
       <article>
-        <h2>Social Tube</h2>
-        <p>I use React.js to build the video feed and Node.js to handle uploads to AWS storage.</p>
+        <h2><a href="https://github.com/saifhasan14/Social-Tube" aria-label="Social Tube on GitHub">Social Tube ↗</a></h2>
+        <p>A MERN video-sharing platform with authentication, media uploads, and playlists.</p>
       </article>
       <article>
-        <h2>RoomConnect</h2>
-        <p>I use React.js for room search filters and a Node.js API to return matching listings.</p>
+        <h2><a href="https://github.com/saifhasan14/Room-mate-finder" aria-label="RoomConnect on GitHub">RoomConnect ↗</a></h2>
+        <p>A roommate discovery platform with real-time messaging via Socket.IO. Deployed on AWS EC2 with Docker and Nginx.</p>
       </article>
     </details>
   </main>
   <script>
-    const toggle = document.querySelector('button');
+    const toggle = document.querySelector('.theme');
     const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
     const storageKey = 'saif-profile-theme';
     let preference = null;
@@ -268,6 +325,17 @@
         localStorage.setItem(storageKey, preference);
       } catch {
         // Keep the selection in memory for this page visit.
+      }
+    });
+
+    const email = 'saifhasan929@gmail.com';
+    const feedback = document.querySelector('#feedback');
+    document.querySelector('#copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        feedback.textContent = 'Email copied to clipboard.';
+      } catch {
+        feedback.textContent = 'Could not copy automatically. Copy this address manually: ' + email;
       }
     });
   </script>
