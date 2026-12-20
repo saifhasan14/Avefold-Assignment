@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saif Hasan — Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f3f2fb;
+      --dot: #dfddee;
+      --card: #fff;
+      --ink: #19192e;
+      --muted: #58596f;
+      --line: #e7e6ef;
+      --chip: #f9f9fc;
+      --accent: #6341cc;
+      --tint: #eeeaff;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #10101c;
+      --dot: #252438;
+      --card: #1d1d30;
+      --ink: #f7f6ff;
+      --muted: #c1bfd6;
+      --line: #393950;
+      --chip: #29293e;
+      --accent: #beafff;
+      --tint: #393059;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1rem;
+      background: radial-gradient(var(--dot) 0.85px, transparent 1px) center / 20px 20px var(--page);
+      color: var(--ink);
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+    main {
+      width: min(100%, 33rem);
+      min-width: 0;
+      overflow-wrap: anywhere;
+      background: var(--card);
+      border-radius: 1.5rem;
+      box-shadow: 0 20px 55px #25185618, 0 3px 10px #2518560a;
+      --gutter: clamp(1rem, 6vw, 2rem);
+    }
+    header { position: relative; text-align: center; }
+    .landscape {
+      display: block;
+      width: 100%;
+      height: clamp(8rem, 30vw, 9rem);
+      border-radius: 1.5rem 1.5rem 0 0;
+    }
+    button, summary { cursor: pointer; color: inherit; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .theme {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--card);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 8px #20114726;
+    }
+    .theme:focus-visible { outline-color: white; box-shadow: 0 0 0 8px #251753; }
+    button:hover, summary:hover { color: var(--accent); }
+    .sun, [data-theme="dark"] .moon { display: none; }
+    [data-theme="dark"] .sun { display: block; }
+    .avatar {
+      position: relative;
+      display: block;
+      margin: -3.25rem auto 0;
+      width: 6.5rem;
+      height: 6.5rem;
+      padding: 1.2rem;
+      border: 6px solid var(--card);
+      border-radius: 50%;
+      background: linear-gradient(145deg, #eeeaff, #c4b5ff);
+      color: #452894;
+    }
+    h1 { margin: .65rem 0 0; font-size: 2rem; letter-spacing: -.04em; line-height: 1.25; }
+    p { margin: .25rem 0 0; color: var(--muted); }
+    .role { font-size: 1.075rem; font-weight: 600; color: var(--accent); }
+    .background {
+      margin: .75rem var(--gutter) 0;
+      font-size: .9rem;
+      text-wrap: balance;
+    }
+    .contact {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .6rem;
+      margin: 0 var(--gutter) 1.25rem;
+    }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    .contact a, .contact button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: .45rem;
+      min-height: 44px;
+      padding: .5rem .25rem;
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      color: var(--ink);
+      background: var(--card);
+      font: 600 .875rem/1.4 system-ui, sans-serif;
+      text-decoration: none;
+    }
+    .contact a:hover, #copy:hover { background: var(--chip); border-color: var(--accent); }
+    #save { background: var(--accent); color: var(--card); border-color: transparent; }
+    #save:hover { text-decoration: underline; }
+    .source {
+      display: block;
+      width: fit-content;
+      margin: 0 auto;
+      padding: .5rem .75rem 1rem;
+      font-size: .8125rem;
+      color: var(--muted);
+    }
+    #feedback {
+      text-align: center;
+      font-size: .875rem;
+      margin: 0 var(--gutter) 1rem;
+      user-select: text;
+    }
+    #feedback:empty { margin: 0; }
+    @media (min-width: 19.01rem) and (max-width: 22rem) {
+      .contact svg { display: none; }
+    }
+    @media (max-width: 19rem) {
+      .contact { grid-template-columns: 1fr; }
+    }
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .5rem;
+      list-style: none;
+      margin: 1.15rem .5rem;
+      padding: 0;
+    }
+    li {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .45rem .8rem;
+      font-size: .875rem;
+      font-weight: 550;
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      background: var(--chip);
+    }
+    li svg { width: 21px; height: 21px; }
+    details { margin: 0 var(--gutter); border-top: 1px solid var(--line); }
+    summary:focus-visible { outline-offset: 0; }
+    summary {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      list-style: none;
+      font-weight: 650;
+      padding: 1.35rem 0;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .folder { color: var(--accent); }
+    .count {
+      font: 600 .8rem/1.5rem system-ui, sans-serif;
+      border-radius: 1rem;
+      padding: 0 .52rem;
+      background: var(--tint);
+      color: var(--accent);
+    }
+    .arrow { margin-left: auto; }
+    details[open] .arrow { transform: rotate(180deg); }
+    article { padding-bottom: 1.25rem; }
+    h2 { font-size: 1rem; margin: 0; }
+    article p { font-size: .9375rem; }
+    @media (max-width: 23rem) {
+      li { padding: .4rem; font-size: .8rem; gap: .25rem; }
+      li svg { width: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <svg class="landscape" aria-hidden="true" viewBox="0 0 500 170" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="#6552c7"/>
+            <stop offset=".48" stop-color="#c29bf7"/>
+            <stop offset=".87" stop-color="#ffb6a1"/>
+          </linearGradient>
+          <linearGradient id="sunset" x2="0" y2="1">
+            <stop stop-color="#fff8ce"/>
+            <stop offset="1" stop-color="#ffb591"/>
+          </linearGradient>
+          <path id="pine" d="M0 0l-5 14h3l-7 11h5l-9 14H13L4 25h5L2 14h3Z"/>
+          <path id="star" d="M0-5 1-1 5 0 1 1 0 5-1 1-5 0-1-1Z"/>
+        </defs>
+        <path fill="url(#sky)" d="M0 0h500v170H0z"/>
+        <g fill="#fff6ee">
+          <use href="#star" x="105" y="34"/><use href="#star" x="302" y="24"/>
+          <use href="#star" x="386" y="56"/><use href="#star" x="177" y="62"/>
+          <path d="M37 51h2v2h-2zM70 19h2v2h-2zM148 26h2v2h-2zM208 41h2v2h-2zM245 18h2v2h-2zM347 38h2v2h-2zM405 17h2v2h-2z"/>
+        </g>
+        <circle cx="250" cy="90" r="37" fill="url(#sunset)"/>
+        <path fill="#ffe3df" opacity=".55" d="M0 72h54v-5h24v5h15v4h34v3H0zM133 89h60v-4h29v4h17v3H133zM278 75h41v-4h12v-4h23v5h17v4h-93zM392 93h108v-8h-66v4h-42z"/>
+        <path fill="#aa79cd" d="M0 110 82 80l70 29 46-15 60 24 70-33 29 9 44-20 99 45v51H0Z"/>
+        <path fill="#7958bc" d="M0 65l65 26 25-3 92 40 28-4 50 17 79-34 19 2 66-29 76-14v104H0Z"/>
+        <path fill="#503894" d="M0 85l80 30 23-2 90 29 78 9 59-18 58-12 112-39v88H0Z"/>
+        <g fill="#302460">
+          <path d="M0 108q100 23 202 57l96-4q124-32 202-59v68H0Z"/>
+          <use href="#pine" transform="translate(31 64) scale(1.6)"/><use href="#pine" x="57" y="90"/>
+          <use href="#pine" x="89" y="101"/><use href="#pine" x="119" y="111"/>
+          <use href="#pine" x="391" y="109"/><use href="#pine" x="420" y="97"/>
+          <use href="#pine" transform="translate(456 76) scale(1.35)"/>
+        </g>
+        <g fill="#1e1947">
+          <path d="M0 125l172 45H0zm500-5-160 50h160z"/>
+          <use href="#pine" transform="translate(5 44) scale(2.4)"/>
+          <use href="#pine" transform="translate(69 93) scale(1.5)"/>
+          <use href="#pine" x="101" y="119"/><use href="#pine" x="137" y="130"/>
+          <use href="#pine" x="373" y="127"/><use href="#pine" transform="translate(436 90) scale(1.6)"/>
+          <use href="#pine" transform="translate(487 47) scale(2.3)"/>
+        </g>
+      </svg>
+      <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+        </svg>
+      </button>
+      <svg class="avatar" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 14 4 24l10 10m20-20 10 10-10 10M28 8l-8 32"/>
+      </svg>
+      <h1><span class="given">Saif</span> <span class="family">Hasan</span></h1>
+      <p class="role">Software Engineer</p>
+      <div class="background">
+        <p>Former Software Engineer at <strong>LTIMindtree</strong></p>
+        <p>AWS Certified Solutions Architect – Associate</p>
+      </div>
+    </header>
+    <ul aria-label="Skills">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#40974c" d="M12 0 22.4 6v12L12 24 1.6 18V6Z"/>
+          <path fill="#60b458" d="M12 0 1.6 18 12 24 22.4 6Z"/>
+          <path fill="#85ca65" d="M12 0v24L22.4 6Z"/>
+        </svg>Node.js
+      </li>
+      <li>
+        <svg viewBox="-12 -12 24 24" fill="none" stroke="#16afd6" stroke-width="1.3" aria-hidden="true">
+          <circle r="1.6" fill="#16afd6"/>
+          <ellipse rx="11" ry="4"/><ellipse rx="11" ry="4" transform="rotate(60)"/><ellipse rx="11" ry="4" transform="rotate(120)"/>
+        </svg>React.js
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <text x="0" y="14" fill="currentColor" font-size="13" font-weight="600">aws</text>
+          <path d="M2 16q9 7 19 0m-4 0 5-1-1 4" fill="none" stroke="#ff9900" stroke-width="1.7"/>
+        </svg>AWS
+      </li>
+    </ul>
+    <div class="contact">
+      <a href="https://github.com/saifhasan14">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/the-saif-hasan/">LinkedIn ↗</a>
+      <button id="copy" type="button">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <rect x="7" y="7" width="11" height="11" rx="2"/>
+          <path d="M4 13a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2"/>
+        </svg>
+        Copy email
+      </button>
+      <button id="save" type="button" title="Download vCard (.vcf)">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M10 2v11m-5-5 5 5 5-5M2 13v4h16v-4"/>
+        </svg>
+        Save Contact
+      </button>
+    </div>
+    <p id="feedback" role="status" aria-atomic="true"></p>
+    <details>
+      <summary>
+        <svg class="folder" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/>
+        </svg>
+        Projects <span class="count">2</span>
+        <svg class="arrow" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </summary>
+      <article>
+        <h2><a href="https://github.com/saifhasan14/Social-Tube" aria-label="Social Tube on GitHub">Social Tube ↗</a></h2>
+        <p>A MERN video-sharing platform with authentication, media uploads, and playlists.</p>
+      </article>
+      <article>
+        <h2><a href="https://github.com/saifhasan14/Room-mate-finder" aria-label="RoomConnect on GitHub">RoomConnect ↗</a></h2>
+        <p>A roommate discovery platform with real-time messaging via Socket.IO. Deployed on AWS EC2 with Docker and Nginx.</p>
+      </article>
+    </details>
+    <a class="source" href="https://github.com/saifhasan14/Avefold-Assignment">View Source ↗</a>
+  </main>
+  <script>
+    const toggle = document.querySelector('.theme');
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const storageKey = 'saif-profile-theme';
+    let preference = null;
+
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved === 'light' || saved === 'dark') preference = saved;
+    } catch {
+      // Storage may be blocked, including on local files.
+    }
+
+    function applyTheme() {
+      const theme = preference || (systemDark.matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+      toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+      toggle.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+
+    applyTheme();
+    if (systemDark.addEventListener) {
+      systemDark.addEventListener('change', applyTheme);
+    } else {
+      systemDark.addListener(applyTheme);
+    }
+    toggle.addEventListener('click', () => {
+      preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      try {
+        localStorage.setItem(storageKey, preference);
+      } catch {
+        // Keep the selection in memory for this page visit.
+      }
+    });
+
+    const email = 'saifhasan929@gmail.com';
+    const feedback = document.querySelector('#feedback');
+    document.querySelector('#copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        feedback.textContent = 'Email copied to clipboard.';
+      } catch {
+        feedback.textContent = 'Could not copy automatically. Copy this address manually: ' + email;
+      }
+    });
+
+    function escapeText(value) {
+      return value.replace(/[\\,;]/g, '\\$&').replace(/\r\n?|\n/g, '\\n');
+    }
+
+    function buildVCard() {
+      const text = selector => document.querySelector(selector)?.textContent.trim() || '';
+      const lines = [
+        'BEGIN:VCARD', 'VERSION:3.0',
+        'FN:' + escapeText(text('h1')),
+        'N:' + escapeText(text('.family')) + ';' + escapeText(text('.given')) + ';;;'
+      ];
+      const role = text('.role');
+      if (role) lines.push('TITLE:' + escapeText(role));
+      if (email?.trim()) lines.push('EMAIL;TYPE=INTERNET:' + escapeText(email.trim()));
+      for (const link of document.querySelectorAll('.contact a[href]')) {
+        if (/^https?:\/\//i.test(link.getAttribute('href'))) lines.push('URL:' + link.href);
+      }
+      // Keep past employment in notes so it isn't imported as a current employer.
+      const notes = Array.from(document.querySelectorAll('.background p'), p => p.textContent.trim())
+        .filter(Boolean).map(escapeText);
+      if (notes.length) lines.push('NOTE:' + notes.join('\\n\r\n '));
+      lines.push('END:VCARD', '');
+      return lines.join('\r\n');
+    }
+
+    document.querySelector('#save').addEventListener('click', () => {
+      feedback.textContent = '';
+      let url;
+      try {
+        const file = new Blob([buildVCard()], { type: 'text/vcard;charset=utf-8' });
+        url = URL.createObjectURL(file);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = document.querySelector('h1').textContent.trim().replace(/\s+/g, '-') + '.vcf';
+        link.click();
+      } catch {
+        feedback.textContent = 'Could not download the contact. Email: ' + email;
+      } finally {
+        // Let the browser start reading the download before releasing it.
+        if (url) setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+    });
+  </script>
+</body>
+</html>
